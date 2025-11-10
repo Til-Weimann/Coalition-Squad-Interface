@@ -106,7 +106,10 @@ class CSI_PlayerControllerManager : ScriptComponent
 			string comartmentName = compartment.GetCompartmentName();
 			
 			UIInfo uiInfo = compartment.GetUIInfo();
-			string name = uiInfo.GetName();
+			
+			string name;
+			if (uiInfo)
+				name = uiInfo.GetName();
 			
 			if ((uiInfo && name == "#AR-VehiclePosition_Commander") || comartmentName == "Commander")
 				displayIcon = CSI_EIcon.COMMANDER;
